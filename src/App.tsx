@@ -79,7 +79,7 @@ type DraftBill = {
   tax_amount: number | string
   total_amount: number | string
 }
-
+ const backend = import.meta.env.VITE_API_BASE_URL || ''
 const navItems: { id: View; label: string }[] = [
   { id: 'sales', label: 'Sales' },
   { id: 'inventory', label: 'Inventory' },
@@ -190,7 +190,7 @@ async function handleEmployeePinLogin() {
   setPinLoginError('')
 
   try {
-    const response = await fetch('/api/auth/pin/login', {
+    const response = await fetch(backend +'/api/auth/pin/login', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -207,7 +207,7 @@ async function handleEmployeePinLogin() {
       throw new Error(data.message || 'Employee sign-in failed.')
     }
 
-    const sessionResponse = await fetch('/api/auth/me')
+    const sessionResponse = await fetch(backend +'/api/auth/me')
 
     if (!sessionResponse.ok) {
       throw new Error('Unable to verify the employee session.')
@@ -244,7 +244,7 @@ async function validateResetToken() {
   setResetTokenStatus('checking')
 
   try {
-    const response = await fetch('/api/auth/validate-reset-token', {
+    const response = await fetch(backend +'/api/auth/validate-reset-token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ token: resetToken }),
@@ -342,7 +342,7 @@ useEffect(() => {
     setPinEmployees([])
 
     try {
-      const response = await fetch('/api/auth/pin/employees')
+      const response = await fetch(backend +'/api/auth/pin/employees')
       const data = await response.json()
 
       if (!response.ok) {
@@ -516,7 +516,7 @@ async function runIntegrationAction(action: 'register-c2b' | 'activate-etims') {
 
 async function handleLogout() {
   try {
-    const response = await fetch('/api/auth/logout', {
+    const response = await fetch(backend +'/api/auth/logout', {
       method: 'POST',
       credentials: 'include',
     })
@@ -538,7 +538,7 @@ async function handleTerminalActivation() {
   setTerminalActivationLoading(true)
 
   try {
-    const response = await fetch('/api/auth/terminal/activate', {
+    const response = await fetch(backend +'/api/auth/terminal/activate', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -575,7 +575,7 @@ async function handleTerminalActivation() {
 }
 async function handleSwitchUser() {
   try {
-    const response = await fetch('/api/auth/pin/switch-user', {
+    const response = await fetch(backend +'/api/auth/pin/switch-user', {
       method: 'POST',
       credentials: 'include',
     })
@@ -607,7 +607,7 @@ async function handleSwitchUser() {
     setLoginLoading(true)
 
     try {
-      const response = await fetch('/api/auth/login', {
+      const response = await fetch(backend +'/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -667,7 +667,7 @@ async function handleForgotPassword(event: React.FormEvent<HTMLFormElement>) {
   setAuthActionLoading(true)
 
   try {
-    const response = await fetch('/api/auth/forgot-password', {
+    const response = await fetch(backend +'/api/auth/forgot-password', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -709,7 +709,7 @@ async function handleResetPassword(event: React.FormEvent<HTMLFormElement>) {
   setAuthActionLoading(true)
 
   try {
-    const response = await fetch('/api/auth/reset-password', {
+    const response = await fetch(backend +'/api/auth/reset-password', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -760,7 +760,7 @@ async function handleAcceptInvitation(
   setAuthActionLoading(true)
 
   try {
-    const response = await fetch('/api/employee-invitations/accept', {
+    const response = await fetch(backend +'/api/employee-invitations/accept', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -889,7 +889,7 @@ setCustomerPhone(data.bill.customer_phone || '')
 
     async function checkSession() {
       try {
-        const response = await fetch('/api/auth/me')
+        const response = await fetch(backend +'/api/auth/me')
 
         if (!response.ok) return
 
@@ -945,7 +945,7 @@ useEffect(() => {
         setCompaniesLoading(true)
         setCompaniesError('')
 
-        const response = await fetch('/api/companies')
+        const response = await fetch(backend +'/api/companies')
 
         if (!response.ok) {
           throw new Error(`Company request failed (${response.status})`)
