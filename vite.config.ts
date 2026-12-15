@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     // Keep your existing configuration here
-
+    plugins: [react()],
     server: {
       proxy: {
         '/api': {
