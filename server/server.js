@@ -14,7 +14,7 @@ const { getCompanyMpesaConfig, initiateStkPush, registerC2bUrls, queryStkPush } 
 const { queueEtimsInvoice, activateEtimsDevice, submitEtimsInvoice } = require("./etimsService");
 
 const app = express();
-const PORT = 3001;
+const PORT = Number(process.env.PORT || 3001);
 
 app.use(helmet());
 
@@ -3496,8 +3496,8 @@ app.get("/api/companies/:companyId/bills", async (req, res) => {
     });
   }
 });
-app.listen(PORT, () => {
-  console.log(`Ochitech POS API running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Ochitech POS API running on port ${PORT}`);
 });
 
 
