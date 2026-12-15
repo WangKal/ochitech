@@ -1,0 +1,54 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+# Database backups
+
+# Local recovery backups - keep out of GitHub
+*.backup
+*.bak
+*.before-*
+*.pre-*
+# Database and local backups
+backups/
+
+# Local audit reports
+audit-report.json
+# Additional local recovery files
+*.backup
+*.bak
+*.before-*
+*.pre-*
+*.draft-bills-backup
+*.recovery-backup
+
+# Server backup copy
+server/server.backup.js
