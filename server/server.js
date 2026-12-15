@@ -14,14 +14,14 @@ const { getCompanyMpesaConfig, initiateStkPush, registerC2bUrls, queryStkPush } 
 const { queueEtimsInvoice, activateEtimsDevice, submitEtimsInvoice } = require("./etimsService");
 
 const app = express();
-const PORT = Number(process.env.PORT || 3001);
+const PORT = Number(import.meta.env.PORT || 3001);
 
 app.use(helmet());
 
 const allowedOrigins = [
   "http://localhost:5173",
   "http://127.0.0.1:5173",
-  process.env.FRONTEND_ORIGIN,
+  import.meta.env.FRONTEND_ORIGIN,
 ].filter(Boolean);
 
 app.use(
