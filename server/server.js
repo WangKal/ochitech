@@ -14,14 +14,14 @@ const { getCompanyMpesaConfig, initiateStkPush, registerC2bUrls, queryStkPush } 
 const { queueEtimsInvoice, activateEtimsDevice, submitEtimsInvoice } = require("./etimsService");
 
 const app = express();
-const PORT = Number(import.meta.env.PORT || 3001);
+const PORT = Number(process.env.PORT || 3001);
 
 app.use(helmet());
 
 const allowedOrigins = [
   "http://localhost:5173",
   "http://127.0.0.1:5173",
-  import.meta.env.FRONTEND_ORIGIN,
+  process.env.FRONTEND_ORIGIN,
 ].filter(Boolean);
 
 app.use(
@@ -31,7 +31,7 @@ app.use(
         return callback(null, true);
       }
 
-      return callback(new Error("Origin not allowed by CORS"));
+      return callback(new Error(`${process.env.FRONTEND_ORIGIN} Origin not allowed by CORS`));
     },
     credentials: true,
   })
