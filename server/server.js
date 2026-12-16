@@ -14,6 +14,9 @@ const { getCompanyMpesaConfig, initiateStkPush, registerC2bUrls, queryStkPush } 
 const { queueEtimsInvoice, activateEtimsDevice, submitEtimsInvoice } = require("./etimsService");
 
 const app = express();
+
+app.set('trust proxy', 1);
+
 const PORT = Number(process.env.PORT || 3001);
 
 app.use(helmet());
